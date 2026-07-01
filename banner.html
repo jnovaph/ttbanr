@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrolling Gift Banner</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: transparent; /* Essential for stream overlays */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .banner-container {
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    color: white;
+    padding: 10px 0;
+    border-top: 2px solid gold;
+    border-bottom: 2px solid gold;
+    position: fixed;
+    bottom: 0; /* Pins the banner to the bottom of the screen */
+    display: flex;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .scrolling-content {
+    display: inline-block;
+    padding-left: 100%; /* Start off-screen to the right */
+    animation: scroll-left 25s linear infinite;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .gift-item {
+    margin-right: 50px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .gift-time {
+    color: #4CAF50; /* Green color for the time added */
+    margin-left: 10px;
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(-100%, 0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner-container">
+  <div class="scrolling-content" id="gift-marquee">
+    </div>
+</div>
+
+<script>
+  // Your strategic gift values
+  const GIFT_TABLE = {
+    'Rose 🌹': 1,
+    'GG 🎮': 1,
+    'Coffee ☕': 1,
+    'Doughnut 🍩': 35,
+    'Confetti 🎊': 120,
+    'Money Gun 💸': 300,
+    'Galaxy 🌌': 600,
+    'Lion 🦁': 1800,
+    'Universe 🪐': 3600
+  };
+
+  function formatTime(seconds) {
+    if (seconds >= 60) {
+      const minutes = Math.floor(seconds / 60);
+      return `+${minutes}m`;
+    }
+    return `+${seconds}s`;
+  }
+
+  function initBanner() {
+    const marquee = document.getElementById('gift-marquee');
+    let bannerHTML = '';
+
+    for (const [giftName, seconds] of Object.entries(GIFT_TABLE)) {
+      const timeString = formatTime(seconds);
+      bannerHTML += `<span class="gift-item">${giftName} <span class="gift-time">${timeString}</span></span>`;
+    }
+
+    // Duplicate the content once inside the animation to create a seamless loop effect if needed, 
+    // though the 100% padding approach handles a single line well.
+    marquee.innerHTML = bannerHTML + bannerHTML; 
+  }
+
+  initBanner();
+</script>
+
+</body>
+</html>
